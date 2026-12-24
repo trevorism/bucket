@@ -67,7 +67,7 @@ dependencies {
 
     implementation 'com.google.cloud:google-cloud-storage:2.82.0'
     implementation 'com.google.auth:google-auth-library-oauth2-http:1.61.0'
-    implementation 'com.trevorism:micronaut-utility-beans:3.0.1'
+    implementation 'com.trevorism:micronaut-utility-beans:3.0.3'
 
     testImplementation 'com.trevorism:test-result-events:0.3.0'
     acceptanceImplementation 'io.cucumber:cucumber-groovy:6.10.4'
