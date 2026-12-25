@@ -27,4 +27,25 @@ class StorageProviderTest {
         }] as HttpRequest)
         assert storageProvider.tenant == "1234"
     }
+
+    @Test
+    void testUnauthenticatedRequestUsesTheSharedBucket() {
+        StorageProvider storageProvider = new StorageProvider()
+        storageProvider.setRequest([getAttribute: { String name, Class<ServerAuthentication> clazz ->
+            Optional.empty()
+        }] as HttpRequest)
+
+        assert storageProvider.tenant == null
+        assert storageProvider.getBucketName() == StorageProvider.DEFAULT_BUCKET_NAME
+    }
+
+    @Test
+    void testRequestWithoutATenantClaimUsesTheSharedBucket() {
+        StorageProvider storageProvider = new StorageProvider()
+        storageProvider.setRequest([getAttribute: { String name, Class<ServerAuthentication> clazz ->
+            Optional.of(new ServerAuthentication("user", [], [:]))
+        }] as HttpRequest)
+
+        assert storageProvider.getBucketName() == StorageProvider.DEFAULT_BUCKET_NAME
+    }
 }
