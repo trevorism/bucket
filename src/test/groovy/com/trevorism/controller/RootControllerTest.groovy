@@ -4,6 +4,7 @@ import com.trevorism.AppVersion
 import io.micronaut.http.HttpHeaders
 import io.micronaut.http.HttpResponse
 import io.micronaut.http.HttpStatus
+import io.swagger.v3.oas.annotations.responses.ApiResponse
 import org.junit.jupiter.api.Test
 
 /**
@@ -34,5 +35,12 @@ class RootControllerTest {
     @Test
     void testRootControllerVersionMatchesTheBuiltVersion(){
         assert AppVersion.SEMVER == new RootController().version()
+    }
+
+    @Test
+    void testPublishedHelpResponseCodeMatchesWhatHelpActuallyReturns(){
+        ApiResponse documented = RootController.getDeclaredMethod("help").getAnnotation(ApiResponse)
+
+        assert documented.responseCode() == String.valueOf(new RootController().help().status().code)
     }
 }

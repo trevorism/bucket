@@ -166,6 +166,28 @@ class CloudStorageRepositoryTest {
         assert ["new.txt"] == fake.namesIn(TENANT_BUCKET)
     }
 
+    @Test
+    void testListAllFilesIsEmptyWhenTheBucketHasNeverBeenCreated() {
+        assert [] == repositoryFor(new FakeStorage()).listAllFiles()
+    }
+
+    @Test
+    void testReadIsNotFoundWhenTheBucketHasNeverBeenCreated() {
+        assert null == repositoryFor(new FakeStorage()).read("missing.txt")
+    }
+
+    @Test
+    void testDeleteIsNotFoundWhenTheBucketHasNeverBeenCreated() {
+        assert null == repositoryFor(new FakeStorage()).delete("missing.txt")
+    }
+
+    @Test
+    void testATenantThatHasNeverUploadedGetsAnEmptyListRatherThanAnError() {
+        FakeStorage fake = bucketContaining(SHARED_BUCKET, ["shared.txt": "a"])
+
+        assert [] == repositoryFor(fake, TENANT).listAllFiles()
+    }
+
     private static DataRepository repositoryFor(FakeStorage fake, String tenant = null) {
         return new CloudStorageRepository(providerFor(fake, tenant))
     }

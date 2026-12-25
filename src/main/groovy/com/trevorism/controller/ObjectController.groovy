@@ -35,7 +35,7 @@ class ObjectController {
     @Secure(value = Roles.USER, allowInternal = true)
     byte [] read(String restOfPath) {
         def entity = repository.read(restOfPath)
-        if (!entity)
+        if (entity == null)
             throw new HttpStatusException(HttpStatus.NOT_FOUND, "${restOfPath} not found")
 
         return entity

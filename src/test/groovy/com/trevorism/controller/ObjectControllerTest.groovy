@@ -128,6 +128,13 @@ class ObjectControllerTest {
         }
     }
 
+    @Test
+    void testReadOfAZeroByteObjectReturnsItRatherThanNotFound() {
+        ObjectController controller = controllerBackedBy([read: { String path -> new byte[0] }])
+
+        assert 0 == controller.read("empty.txt").length
+    }
+
     private static ObjectController controllerBackedBy(Map<String, Closure> repository) {
         ObjectController controller = new ObjectController()
         controller.repository = repository as DataRepository
