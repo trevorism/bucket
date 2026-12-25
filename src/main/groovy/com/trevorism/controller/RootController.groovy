@@ -43,7 +43,7 @@ class RootController {
 
     @Tag(name = "Root Operations")
     @Operation(summary = "This help page")
-    @ApiResponse(responseCode = "302")
+    @ApiResponse(responseCode = "301")
     @Get(value = "/help")
     HttpResponse<String> help() {
         return HttpResponse.redirect(new URI("swagger-ui/index.html"))

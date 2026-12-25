@@ -19,6 +19,9 @@ class CloudStorageRepository implements DataRepository {
     List<String> listAllFiles() {
         Bucket bucket = storageProvider.storage.get(storageProvider.bucketName)
         List<String> fileNames = []
+        if (bucket == null) {
+            return fileNames
+        }
         bucket.list().iterateAll().each { Blob blob ->
             if(!blob.getName().endsWith("/")) {
                 fileNames.add(blob.getName())
@@ -50,6 +53,9 @@ class CloudStorageRepository implements DataRepository {
     @Override
     byte [] read(String path) {
         Bucket bucket = storageProvider.storage.get(storageProvider.bucketName)
+        if (bucket == null) {
+            return null
+        }
         Blob blob = bucket.get(path)
         if (blob == null) {
             return null
@@ -60,6 +66,9 @@ class CloudStorageRepository implements DataRepository {
     @Override
     String delete(String path) {
         Bucket bucket = storageProvider.storage.get(storageProvider.bucketName)
+        if (bucket == null) {
+            return null
+        }
         Blob blob = bucket.get(path)
         if (blob == null) {
             return null
