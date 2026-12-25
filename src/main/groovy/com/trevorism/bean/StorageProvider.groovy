@@ -2,11 +2,13 @@ package com.trevorism.bean
 
 import com.google.cloud.storage.Storage
 import com.google.cloud.storage.StorageOptions
+import groovy.transform.TypeChecked
 import io.micronaut.http.HttpRequest
 import io.micronaut.runtime.http.scope.RequestAware
 import io.micronaut.runtime.http.scope.RequestScope
 import io.micronaut.security.authentication.ServerAuthentication
 
+@TypeChecked
 @RequestScope
 class StorageProvider implements RequestAware {
 

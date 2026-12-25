@@ -2,8 +2,10 @@ package com.trevorism.service
 
 import com.google.cloud.storage.*
 import com.trevorism.bean.StorageProvider
+import groovy.transform.TypeChecked
 import io.micronaut.http.multipart.CompletedFileUpload
 
+@TypeChecked
 @jakarta.inject.Singleton
 class CloudStorageRepository implements DataRepository {
 
